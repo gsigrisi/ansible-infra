@@ -6,12 +6,6 @@
   vars_files:
   #  - "{{ playbook_dir }}/../../vaults/{{ env }}-vault.yml"
 
-  env:
-    ANSIBLE_HASHI_VAULT_ADDR: "{{ vault_addr }}"
-    ANSIBLE_HASHI_VAULT_AUTH_METHOD: approle
-    ANSIBLE_HASHI_VAULT_ROLE_ID: "{{ role_id }}"
-    ANSIBLE_HASHI_VAULT_SECRET_ID: "{{ secret_id }}"
-
   vars:
     requested_instance_count: "{{ (rhel8_instances | default(0) | int) + (rhel9_instances | default(0) | int) + (rhel10_instances | default(0) | int) + (linux_instances | default(0) | int) }}"
     os_requests:
