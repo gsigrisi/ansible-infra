@@ -173,6 +173,15 @@
         label: "{{ item.name }}"
 
   tasks:
+
+    - name: Set each key as a fact with its original name
+      ansible.builtin.set_fact:
+        "{{ item.key }}": "{{ item.value }}"
+      loop: "{{ mgmt.secret | dict2items }}"
+      loop_control:
+        label: "{{ item.key }}"
+      no_log: true
+
     - name: Import-role ovirt.vm_infra
       ansible.builtin.import_role:
         name: ovirt.ovirt.vm_infra
