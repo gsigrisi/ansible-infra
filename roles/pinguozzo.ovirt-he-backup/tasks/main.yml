@@ -1,12 +1,4 @@
 ---
-- name: Load engine, Telegram, and NFS settings
-  ansible.builtin.include_vars:
-    file: "{{ item }}.yml"
-  loop:
-    - engine_vars
-    - telegram
-    - nfs
-
 - name: Set backup filename
   ansible.builtin.set_fact:
     backup_filename: "{{ nfs_mount }}/{{ nfs_path }}/he-backup-{{ ansible_date_time.date }}"
