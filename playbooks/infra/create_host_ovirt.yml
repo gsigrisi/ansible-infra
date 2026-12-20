@@ -6,6 +6,12 @@
   vars_files:
   #  - "{{ playbook_dir }}/../../vaults/{{ env }}-vault.yml"
 
+  env:
+    ANSIBLE_HASHI_VAULT_ADDR: "{{ vault_addr }}"
+    ANSIBLE_HASHI_VAULT_AUTH_METHOD: approle
+    ANSIBLE_HASHI_VAULT_ROLE_ID: "{{ role_id }}"
+    ANSIBLE_HASHI_VAULT_SECRET_ID: "{{ secret_id }}"
+
   vars:
     requested_instance_count: "{{ (rhel8_instances | default(0) | int) + (rhel9_instances | default(0) | int) + (rhel10_instances | default(0) | int) + (linux_instances | default(0) | int) }}"
     os_requests:
@@ -23,16 +29,16 @@
         count: "{{ linux_instances | default(0) }}"
 
   pre_tasks:
-    - name: Read mgmt-vault from HashiCorp Vault
+    - name: Read ansible-infra/mgmt-vault
       community.hashi_vault.vault_kv2_get:
         engine_mount_point: ansible-infra
         path: mgmt-vault
       register: mgmt
-      no_log: false
-      delegate_to: localhost
+      no_log: true
       run_once: true
+      delegate_to: localhost
     
-    - name: Load every key as a fact with its original name
+    - name: Set each key as a fact with its original name
       ansible.builtin.set_fact:
         "{{ item.key }}": "{{ item.value }}"
       loop: "{{ mgmt.secret | dict2items }}"
