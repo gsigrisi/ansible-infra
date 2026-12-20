@@ -23,10 +23,6 @@
         count: "{{ linux_instances | default(0) }}"
 
   pre_tasks:
-    - ansible.builtin.debug:
-        msg: "addr={{ lookup('ansible.builtin.env', 'VAULT_ADDR') }} role_id_set={{ lookup('ansible.builtin.env', 'VAULT_ROLE_ID') | length > 0 }}"
-      run_once: true
-
     - name: Read ansible-infra/mgmt-vault
       community.hashi_vault.vault_kv2_get:
         url: "{{ lookup('ansible.builtin.env', 'VAULT_ADDR') }}"

@@ -7,5 +7,27 @@
     retention_days: 1w
 
   tasks:
+    - name: Read ansible-infra/mgmt-vault
+      community.hashi_vault.vault_kv2_get:
+        url: "{{ lookup('ansible.builtin.env', 'VAULT_ADDR') }}"
+        auth_method: approle
+        role_id: "{{ lookup('ansible.builtin.env', 'VAULT_ROLE_ID') }}"
+        secret_id: "{{ lookup('ansible.builtin.env', 'VAULT_SECRET_ID') }}"
+        engine_mount_point: ansible-infra
+        path: mgmt-vault
+        validate_certs: false
+      register: mgmt
+      no_log: false
+      run_once: true
+      delegate_to: localhost
+    
+    - name: Set each key as a fact with its original name
+      ansible.builtin.set_fact:
+        "{{ item.key }}": "{{ item.value }}"
+      loop: "{{ mgmt.secret | dict2items }}"
+      loop_control:
+        label: "{{ item.key }}"
+      no_log: true
+
     - ansible.builtin.include_role:
         name: "{{ playbook_dir }}/../../roles/pinguozzo.ovirt-he-backup"
