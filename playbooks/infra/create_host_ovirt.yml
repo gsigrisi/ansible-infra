@@ -35,6 +35,7 @@
         secret_id: "{{ lookup('ansible.builtin.env', 'VAULT_SECRET_ID') }}"
         engine_mount_point: ansible-infra
         path: mgmt-vault
+        validate_certs: false
       register: mgmt
       no_log: false
       run_once: true
