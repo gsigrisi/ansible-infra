@@ -23,6 +23,23 @@
         count: "{{ linux_instances | default(0) }}"
 
   pre_tasks:
+    - name: Read mgmt-vault from HashiCorp Vault
+      community.hashi_vault.vault_kv2_get:
+        engine_mount_point: ansible-infra
+        path: mgmt-vault
+      register: mgmt
+      no_log: true
+      delegate_to: localhost
+      run_once: true
+    
+    - name: Load every key as a fact with its original name
+      ansible.builtin.set_fact:
+        "{{ item.key }}": "{{ item.value }}"
+      loop: "{{ mgmt.secret | dict2items }}"
+      loop_control:
+        label: "{{ item.key }}"
+      no_log: true
+
     - name: Set the default instance name prefix
       ansible.builtin.set_fact:
         instance_name_prefix: lab
