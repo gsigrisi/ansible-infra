@@ -4,7 +4,7 @@
   gather_facts: false
 
   vars_files:
-    - "{{ playbook_dir }}/../../vaults/{{ env }}-vault.yml"
+  #  - "{{ playbook_dir }}/../../vaults/{{ env }}-vault.yml"
 
   vars:
     requested_instance_count: "{{ (rhel8_instances | default(0) | int) + (rhel9_instances | default(0) | int) + (rhel10_instances | default(0) | int) + (linux_instances | default(0) | int) }}"
