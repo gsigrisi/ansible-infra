@@ -28,7 +28,7 @@
         engine_mount_point: ansible-infra
         path: mgmt-vault
       register: mgmt
-      no_log: true
+      no_log: false
       run_once: true
       delegate_to: localhost
     
